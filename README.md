@@ -1,5 +1,8 @@
 # Lista de Compras · Réveillon (12 pessoas)
 
+🌐 **Site publicado:** <https://pedro-siqueira.github.io/lista-de-compras-reveillon/>  
+📦 **Repositório:** <https://github.com/pedro-siqueira/lista-de-compras-reveillon>
+
 Lista de compras interativa feita a partir da planilha **Lista de compras Réveillon (12 pessoas)**, aba **Compras**. É um site estático (HTML, CSS e JavaScript puros, sem backend e sem dependências), pensado para ser publicado gratuitamente em qualquer hospedagem de arquivos estáticos.
 
 > **Em resumo:** marque itens como comprados ou parciais, registre quantidades e observações, exporte tudo como uma mensagem legível no WhatsApp e importe essa mesma mensagem depois — em qualquer aparelho.
