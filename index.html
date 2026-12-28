@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12382c">
+  <meta name="description" content="Lista de compras interativa do Réveillon (12 pessoas): marque itens comprados ou parciais, registre quantidades e observações e exporte ou importe tudo pelo WhatsApp.">
+  <meta name="color-scheme" content="light">
+  <title>Lista de Compras · Réveillon (12 pessoas)</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#lista">Pular para a lista</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4L3.5 20l1.1-4.1A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.8 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.2-.2.3 0 .6.5.8 1.3 1.6 2.2 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.6 0 .7-.5 1.5-1.3 1.8-.7.2-1.5.2-3.7-.7-2.2-1-3.8-3-4.1-4.4-.3-1.1-.2-2.4.4-3.2Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10 5.5-.6 9.4-4.5 10-10Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.2 1.2 0 0 0 1 1.8h16.4a1.2 1.2 0 0 0 1-1.8L12 3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+      <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="hero">
+    <svg class="hero__art" viewBox="0 0 680 680" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.6">
+        <circle cx="432" cy="254" r="172"/>
+        <circle cx="432" cy="254" r="134" stroke-dasharray="3 12"/>
+        <path d="M432 36v34M432 438v34M214 254h34M616 254h34M278 100l24 24M562 384l24 24M278 408l24-24M562 124l24-24"/>
+        <path d="M344 166l18 18M520 342l18 18M344 342l18-18M520 166l18-18"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M134 126c2.2 20 15.8 33.6 35.8 35.8-20 2.2-33.6 15.8-35.8 35.8-2.2-20-15.8-33.6-35.8-35.8 20-2.2 33.6-15.8 35.8-35.8Z"/>
+        <path d="M602 474c1.4 12.6 10 21.2 22.6 22.6-12.6 1.4-21.2 10-22.6 22.6-1.4-12.6-10-21.2-22.6-22.6 12.6-1.4 21.2-10 22.6-22.6Z"/>
+        <path d="M108 470c1 9 7 15 16 16-9 1-15 7-16 16-1-9-7-15-16-16 9-1 15-7 16-16Z" opacity=".7"/>
+      </g>
+    </svg>
+
+    <div class="container hero__inner">
+      <div class="topbar">
+        <div class="topbar__badge">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <span>Réveillon · 12 pessoas</span>
+        </div>
+        <div class="save-state" id="save-state" role="status" aria-live="polite">
+          <span class="save-state__dot" aria-hidden="true"></span>
+          <span id="save-state-text">Salvamento automático</span>
+        </div>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <h1><span class="hero__title-line">Lista de</span> <em>Compras</em></h1>
+          <p class="hero__lead">Marque o que já comprou, registre compras parciais e anote suas observações. No fim, compartilhe o estado da lista no WhatsApp.</p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--sun" data-action="open-export">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+              Exportar p/ WhatsApp
+            </button>
+            <button type="button" class="btn btn--outline-light" data-action="open-import">
+              <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg>
+              Importar lista
+            </button>
+          </div>
+        </div>
+
+        <aside class="progress-card" aria-label="Andamento da lista">
+          <div class="progress-card__head">
+            <div class="progress-card__summary">
+              <p class="kicker">Andamento da lista</p>
+              <p class="progress-card__count"><strong id="hero-bought">0</strong> de <span id="hero-total">80</span> comprados</p>
+            </div>
+            <div class="ring" id="progress-ring" role="img" aria-label="0% do progresso">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring__track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring__fill" id="ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <span class="ring__value" id="hero-percent">0%</span>
+            </div>
+          </div>
+
+          <div class="progress-card__legend">
+            <div class="legend-row">
+              <span class="legend-row__label"><span class="legend-dot legend-dot--bought" aria-hidden="true"></span>Comprados</span>
+              <strong id="hero-bought-legend">0</strong>
+            </div>
+            <div class="legend-row">
+              <span class="legend-row__label"><span class="legend-dot legend-dot--partial" aria-hidden="true"></span>Parciais</span>
+              <strong id="hero-partial">0</strong>
+            </div>
+            <div class="legend-row">
+              <span class="legend-row__label"><span class="legend-dot legend-dot--pending" aria-hidden="true"></span>Pendentes</span>
+              <strong id="hero-pending">80</strong>
+            </div>
+          </div>
+
+          <p class="progress-card__hint">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            <span id="progress-hint">Toque no círculo de um item para começar.</span>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container controls" aria-label="Busca e filtros">
+      <div class="controls-card">
+        <div class="controls__top">
+          <div class="search" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="search-input" type="search" placeholder="Buscar item, seção ou observação…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar item, seção ou observação">
+            <button type="button" class="search__clear" id="search-clear" data-action="clear-search" aria-label="Limpar busca" title="Limpar busca" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+          <div class="status-filter" id="status-filter" role="group" aria-label="Filtrar por situação"></div>
+        </div>
+
+        <div class="chips" id="category-chips" role="group" aria-label="Filtrar por seção"></div>
+
+        <div class="list-meta">
+          <p class="list-meta__text" id="results-text" aria-live="polite"></p>
+          <div class="list-meta__actions">
+            <button type="button" class="text-btn" id="clear-filters" data-action="clear-filters" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+              Limpar filtros
+            </button>
+            <button type="button" class="text-btn" id="toggle-collapse" data-action="toggle-collapse-all">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+              <span id="toggle-collapse-label">Recolher seções</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container list-region" id="lista" aria-label="Itens da lista">
+      <div id="shopping-list" class="shopping-list"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-state__art" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M25 38h46l-3.8 35.5a6 6 0 0 1-6 5.3H34.8a6 6 0 0 1-6-5.3L25 38Z" fill="#FFF9F0"/>
+            <path d="M36 38v-5.5a12 12 0 0 1 24 0V38"/>
+            <path d="M73 21c.8 5.2 4 8.4 9.2 9.2-5.2.8-8.4 4-9.2 9.2-.8-5.2-4-8.4-9.2-9.2 5.2-.8 8.4-4 9.2-9.2Z" fill="currentColor" stroke="none"/>
+            <path d="M19 22c.5 3.2 2.5 5.2 5.7 5.7-3.2.5-5.2 2.5-5.7 5.7-.5-3.2-2.5-5.2-5.7-5.7 3.2-.5 5.2-2.5 5.7-5.7Z" fill="currentColor" stroke="none" opacity=".55"/>
+          </svg>
+        </div>
+        <h2>Nada por aqui</h2>
+        <p id="empty-state-text">Não encontramos itens com esses filtros. Tente outro termo ou limpe a busca.</p>
+        <button type="button" class="btn btn--dark" data-action="clear-filters">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+          Limpar filtros
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="site-footer__icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
+        <div>
+          <p class="site-footer__title">Lista de Compras · Réveillon</p>
+          <p class="site-footer__text">Seus dados ficam salvos somente neste navegador. Use exportar e importar para levar a lista a outro aparelho ou compartilhar com quem ajuda nas compras.</p>
+        </div>
+      </div>
+      <button type="button" class="text-btn text-btn--danger" data-action="open-reset">
+        <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+        Zerar lista
+      </button>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Ações da lista">
+    <button type="button" class="btn btn--soft mobile-bar__import" data-action="open-import">
+      <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg>
+      <span>Importar</span>
+    </button>
+    <button type="button" class="btn btn--dark mobile-bar__export" data-action="open-export">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+      <span>Exportar p/ WhatsApp</span>
+    </button>
+  </div>
+
+  <dialog class="modal" id="export-dialog" aria-labelledby="export-title">
+    <div class="modal__card">
+      <header class="modal__head">
+        <div class="modal__heading">
+          <span class="modal__icon modal__icon--sun" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"></use></svg></span>
+          <div>
+            <p class="modal__eyebrow">Exportar estado atual</p>
+            <h2 id="export-title">Levar para o WhatsApp</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-dialog" data-dialog="export-dialog" aria-label="Fechar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <p class="modal__desc">Esta mensagem tem o estado completo da lista: itens comprados, parciais, quantidades e observações. Para restaurar depois, cole o mesmo texto em <strong>Importar lista</strong>.</p>
+        <div class="export-box">
+          <div class="export-box__bar">
+            <span class="export-box__label"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Mensagem pronta</span>
+            <span class="export-box__meta" id="export-meta"></span>
+          </div>
+          <textarea id="export-text" class="export-text" readonly spellcheck="false" aria-label="Mensagem pronta para enviar no WhatsApp"></textarea>
+        </div>
+      </div>
+      <footer class="modal__foot modal__foot--export">
+        <a class="btn btn--dark" id="whatsapp-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Abrir no WhatsApp
+        </a>
+        <button type="button" class="btn btn--soft" data-action="copy-export">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          Copiar mensagem
+        </button>
+        <button type="button" class="btn btn--text" data-action="download-export">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          Baixar .txt
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="import-dialog" aria-labelledby="import-title">
+    <div class="modal__card">
+      <header class="modal__head">
+        <div class="modal__heading">
+          <span class="modal__icon modal__icon--green" aria-hidden="true"><svg class="icon"><use href="#i-import"></use></svg></span>
+          <div>
+            <p class="modal__eyebrow">Restaurar estado</p>
+            <h2 id="import-title">Importar lista</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-dialog" data-dialog="import-dialog" aria-label="Fechar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <p class="modal__desc">Cole a mensagem exportada pelo app. A importação <strong>substitui o estado atual</strong> da lista neste dispositivo.</p>
+        <label class="field-label" for="import-input">Mensagem da lista</label>
+        <textarea id="import-input" class="import-text" rows="7" placeholder="Cole aqui a mensagem do WhatsApp…" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="import-help"></textarea>
+        <p class="field-help" id="import-help">Pode colar com ou sem a formatação do WhatsApp. O texto original não é alterado.</p>
+
+        <div class="notice notice--error" id="import-error" role="alert" hidden></div>
+
+        <div class="import-preview" id="import-preview" hidden>
+          <div class="import-preview__head">
+            <span class="import-preview__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <div>
+              <p class="import-preview__title">Mensagem reconhecida</p>
+              <p class="import-preview__sub" id="import-preview-sub"></p>
+            </div>
+          </div>
+          <div class="import-preview__stats" id="import-preview-stats"></div>
+          <div class="notice notice--warning" id="import-warnings" hidden></div>
+          <p class="import-preview__confirm">Ao aplicar, os dados atuais deste aparelho serão substituídos por esta lista.</p>
+        </div>
+      </div>
+      <footer class="modal__foot modal__foot--split">
+        <button type="button" class="btn btn--soft" data-action="close-dialog" data-dialog="import-dialog">Cancelar</button>
+        <button type="button" class="btn btn--dark" id="analyze-import" data-action="analyze-import" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          Analisar mensagem
+        </button>
+        <button type="button" class="btn btn--dark" id="apply-import" data-action="apply-import" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+          Aplicar importação
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--small" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="modal__card">
+      <header class="modal__head">
+        <div class="modal__heading">
+          <span class="modal__icon modal__icon--danger" aria-hidden="true"><svg class="icon"><use href="#i-trash"></use></svg></span>
+          <div>
+            <p class="modal__eyebrow">Começar de novo</p>
+            <h2 id="reset-title">Zerar lista?</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-dialog" data-dialog="reset-dialog" aria-label="Fechar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <p class="modal__desc">Isso desmarca todos os itens e apaga as quantidades e observações guardadas neste dispositivo. Se quiser uma cópia, exporte a lista antes.</p>
+      </div>
+      <footer class="modal__foot modal__foot--split">
+        <button type="button" class="btn btn--soft" data-action="close-dialog" data-dialog="reset-dialog" autofocus>Cancelar</button>
+        <button type="button" class="btn btn--danger" data-action="confirm-reset">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          Zerar lista
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">Ative o JavaScript para usar a lista de compras interativa.</div>
+  </noscript>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

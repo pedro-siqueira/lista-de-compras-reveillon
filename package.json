@@ -1,0 +1,14 @@
+{
+  "name": "lista-de-compras-reveillon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lista de compras interativa do Réveillon, estática e pronta para hospedagem gratuita.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
